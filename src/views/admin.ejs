@@ -1,0 +1,46 @@
+<!-- dodawanie/usuwanie użytkowników; przeglądanie listy userów z listą aktywnych tasków -->
+<h1>Zarządzanie użytkownikami</h1>
+
+<h2>Użytkownicy i ich zadania</h2>
+<% if(users && users.length > 0) { %>
+    <ul>
+        <% users.forEach(user => { %>
+            <li>
+                <strong>Użytkownik</strong>: <%= user.displayName %>
+
+                <% if(currentUser.username !== user.username) { %>
+                    <form action="/admin/delete" method="post">
+                        <input type="hidden" name="username" value="<%= user.username %>">
+                        <button type="submit">Usuń</button>
+                    </form>
+                <% } %>
+                <% if(user.activeTasks.length > 0) { %>
+                    <ul>
+                        <% user.activeTasks.forEach(task => { %>
+                            <li>
+                                <strong>Opis:</strong> <%= task.description %><br>
+                                <strong>Status:</strong> <%= task.status %><br>
+                                <strong>Czas rozpoczęcia:</strong> <%= task.startTime %>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <p>Brak zadań tego użytkownika.</p>
+                <% } %>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>Brak użytkowników.</p>
+<% } %>
+<hr>
+<h2>Dodaj nowego użytkownika</h2>
+<p style="color: red;"><%= error %></p>
+<form action="/admin/add" method="post">
+    <label for="username">Nazwa użytkownika</label><br>
+    <input type="text" name="username" required><br>
+    <label for="displayName">Nazwa użytkownika (do wyświetlenia)</label><br>
+    <input type="text" name="displayName" required><br>
+    <label for="password">Hasło</label><br>
+    <input type="password" name="password" required><br>
+    <button type="submit">Dodaj</button>

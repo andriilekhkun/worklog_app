@@ -1,0 +1,15 @@
+<!-- "karty" z zakończonymi taskami -->
+ <h1>Zakończone logi użytkownika <%= currentDisplayName %></h1>
+
+<% if(tasks && tasks.length > 0) { %>
+    <ul>
+        <% tasks.forEach(task => { %>
+            <li>
+                <strong>Opis</strong>: <%= task.description %><br>
+                <strong>Czas rozpoczęcia</strong>: <%= task.startTime %><br>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>Brak zadań zakończonych.</p>
+<% } %>

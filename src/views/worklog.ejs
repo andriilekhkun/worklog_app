@@ -1,0 +1,42 @@
+<h1>Wszystkie logi użytkownika</h1>
+<h2>Aktywne logi</h2>
+<% if(activeTasks && activeTasks.length > 0) { %>
+    <ul>
+        <% activeTasks.forEach(task => { %>
+            <li>
+                <strong>Czas rozpoczęcia</strong>: <%= task.startTime %>
+                <strong>Opis</strong>: <%= task.description %>
+
+                <form action="/worklogs/close" method="post">
+                    <input type="hidden" name="id" value="<%= task._id %>">
+                    <button type="submit">Zakończ</button>
+                </form>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>Brak aktywnych logów.</p>
+<% } %>
+<hr>
+<h2>Zakończone logi</h2>
+<% if(completedTasks && completedTasks.length > 0) { %>
+    <ul>
+        <% completedTasks.forEach(task => { %>
+            <li>
+                <strong>Czas rozpoczęcia</strong>: <%= task.startTime %><br>
+                <strong>Czas zakończenia</strong>: <%= task.endTime %><br>
+                <strong>Opis</strong>: <%= task.description %>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>Brak zakończonych logów.</p>
+<% } %>
+<hr>
+<h2>Zacznij nowy log</h2>
+<p style="color: red;"><%= error %></p>
+<form action="/worklogs/start" method="post">
+    <label for="description">Dodaj opis logu:</label><br>
+    <textarea name="description" id="description" cols="30" rows="10"></textarea><br>
+    <button type="submit">Zacznij</button>
+</form>

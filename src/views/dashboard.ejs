@@ -1,0 +1,15 @@
+<!-- "karty" z obecnymi taskami -->
+<h1>Obecne logi użytkownika <%= currentDisplayName %></h1>
+
+<% if(tasks && tasks.length > 0) { %>
+    <ul>
+        <% tasks.forEach(task => { %>
+            <li>
+                <strong>Opis</strong>: <%= task.description %><br>
+                <strong>Czas rozpoczęcia</strong>: <%= task.startTime %>
+            </li>
+        <% }); %>
+    </ul>
+<% } else { %>
+    <p>Brak zadań obecnych.</p>
+<% } %>
